@@ -16,6 +16,8 @@ int main(int argc, char* argv[])
         return -1;
     }
 
+    cout << rawData.size() << " scans loaded from file." << endl;
+
     
 
     return 0;

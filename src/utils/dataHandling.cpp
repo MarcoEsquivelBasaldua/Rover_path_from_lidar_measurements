@@ -31,5 +31,13 @@ int8_t loadData(vector<vector<double>>& data, const string& filename)
         }
     }
 
+    // Print information about the loaded data
+    cout << "Scan data loading completed successfully." << endl;
+    cout << "----------------------------------------" << endl;
+    
+    cout << "Loaded " << data.size() << " scans from file." << endl;
+    cout << "----------------------------------------" << endl;
+    
+
     return 0;
 }
