@@ -6,7 +6,7 @@ using namespace std;
 
 int main(int argc, char* argv[])
 {
-    string                 filename = "data/scanHistory.txt";
+    string                 filename = "../data/scanHistory.txt";
     vector<vector<double>> rawData;
 
 
