@@ -1,29 +1,28 @@
-#include "loadData.hpp"
-#include <iostream>
-#include <fstream>
-#include <vector>
-#include <sstream>
-#include <string>
-
-using namespace std;
+#include "utils.hpp"
 
 int8_t loadData(vector<vector<double>>& data, const string& filename)
 {
+    // Print loading message
+    cout << "----------------------------------------" << endl;
+    cout << "Loading scan data from file: " << filename << endl;
+    cout << "----------------------------------------" << endl;
+
+    // Open the file for reading
     ifstream file(filename);
     if (!file.is_open()) {
         cerr << "Error: Could not open file " << filename << endl;
         return -1;
     }
 
-    cout << "Loading scan data from file: " << filename << endl;
-
+    // Read data from the file line by line
     string line;
     while (getline(file, line)) {
-        istringstream row(line);
+        istringstream  row(line);
         vector<double> scan;
-        double value;
+        double         value;
 
         while (row >> value) {
+            
             scan.push_back(value);
         }
 
