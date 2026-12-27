@@ -11,7 +11,6 @@ int main(int argc, char* argv[])
     vector<vector<double>> rawData;
     vector<vector<double>> filteredData;
 
-
     // Load scan data from file
     if (loadData(rawData, filename) == -1) {
         cerr << "Error: Failed to load scan data." << endl;
