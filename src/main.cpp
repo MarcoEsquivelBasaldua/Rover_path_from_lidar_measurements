@@ -7,7 +7,9 @@ using namespace std;
 int main(int argc, char* argv[])
 {
     string                 filename = "../data/scanHistory.txt";
+    double                 maxDistanceThreshold = 8.0; // Maximum distance threshold in meters
     vector<vector<double>> rawData;
+    vector<vector<double>> filteredData;
 
 
     // Load scan data from file
@@ -16,7 +18,9 @@ int main(int argc, char* argv[])
         return -1;
     }
 
-    cout << rawData.size() << " scans loaded from file." << endl;
+    // Filter scan data
+    filterRawData(rawData, filteredData, maxDistanceThreshold);
+
 
     
 
