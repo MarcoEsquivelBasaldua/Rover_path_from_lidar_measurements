@@ -12,7 +12,8 @@ int main(int argc, char* argv[])
     vector<vector<pair<double, double>>> cartesianPoints;
 
     // Load scan data from file
-    if (loadData(rawData, filename) == -1) {
+    if (loadData(rawData, filename) == -1)
+    {
         cerr << "Error: Failed to load scan data." << endl;
         return -1;
     }
@@ -20,8 +21,12 @@ int main(int argc, char* argv[])
     // Filter scan data and transform into cartesian coordinates
     getCartesianCoordinates(rawData, cartesianPoints, maxDistanceThreshold);
 
-    cout<<cartesianPoints[0][0].first<<","<< cartesianPoints[0][0].second << endl;
-    
+    // Save Cartesian points in CSV file
+    if (saveCartesianPoints(cartesianPoints, "../results/cartesian_points.csv") == -1)
+    {
+        cerr << "Error: Failed to save Cartesian points." << endl;
+        return -1;
+    }
 
     return 0;
 }   
