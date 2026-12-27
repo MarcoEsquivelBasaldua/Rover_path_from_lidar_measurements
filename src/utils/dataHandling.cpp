@@ -74,6 +74,7 @@ void getCartesianCoordinates(const vector<vector<double>>& rawData, vector<vecto
     double         rangeMeters;
     double         angle;
     double         angleRads;
+    u_int16_t      frameCount = 0u;
 
     vector<double> angles;
 
@@ -113,11 +114,18 @@ void getCartesianCoordinates(const vector<vector<double>>& rawData, vector<vecto
         }
         if (!xyScanCoords.empty())
         {
+            cout << xyScanCoords.size() << " points saved at frame " << frameCount++ << endl;
+
             cartesianData.push_back(std::move(xyScanCoords));
+        }
+        else
+        {
+            cout << "0 points saved at frame " << frameCount++ << endl;
         }
     }
 
     // Print information about the conversion process
+    cout << "----------------------------------------" << endl;
     cout << "Conversion to Cartesian coordinates completed successfully." << endl;
     cout << "----------------------------------------" << endl;
     cout << "Converted " << cartesianData.size() << " scans to Cartesian coordinates." << endl;
