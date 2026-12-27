@@ -6,10 +6,10 @@ using namespace std;
 
 int main(int argc, char* argv[])
 {
-    string                 filename = "../data/scanHistory.txt";
-    double                 maxDistanceThreshold = 8.0; // Maximum distance threshold in meters
-    vector<vector<double>> rawData;
-    vector<vector<double>> filteredData;
+    string                               filename = "../data/scanHistory.txt";
+    double                               maxDistanceThreshold = 8.0; // Maximum distance threshold in meters
+    vector<vector<double>>               rawData;
+    vector<vector<pair<double, double>>> cartesianPoints;
 
     // Load scan data from file
     if (loadData(rawData, filename) == -1) {
@@ -17,11 +17,11 @@ int main(int argc, char* argv[])
         return -1;
     }
 
-    // Filter scan data
-    filterRawData(rawData, filteredData, maxDistanceThreshold);
+    // Filter scan data and transform into cartesian coordinates
+    getCartesianCoordinates(rawData, cartesianPoints, maxDistanceThreshold);
 
-
+    cout<<cartesianPoints[0][0].first<<","<< cartesianPoints[0][0].second << endl;
     
 
     return 0;
-}
+}   

@@ -48,51 +48,74 @@ int8_t loadData(vector<vector<double>>& data, const string& filename)
     cout << "Loaded " << data.size() << " scans from file." << endl;
     cout << "----------------------------------------" << endl;
     
-
     return 0;
 }
 
 /**
- * @brief Filter raw scan data based on a distance threshold.
+ * @brief Converts the provided ranges into cartesian coordinates
  *
  * This function filters the raw scan data by removing measurements that exceed the specified distance threshold.
- * The filtered data is stored in the provided 2D vector.
+ * The filtered converted in meters and passed from polar coordinates assuming distances are aranged in a [-90, 90] range with 0.5 degs steps
+ * to cartesian coordinates.
  *
  * @param rawData A reference to the 2D vector containing the raw scan data.
- * @param filteredData A reference to a 2D vector where the filtered scan data will be stored.
+ * @param cartesianData A reference to a 2D vector where the filtered and converted scan data will be stored.
  * @param threshold The maximum distance threshold in meters. Measurements exceeding this value will be removed.
  */
-void filterRawData(const vector<vector<double>>& rawData, vector<vector<double>>& filteredData, double threshold)
+void getCartesianCoordinates(const vector<vector<double>>& rawData, vector<vector<pair<double, double>>>& cartesianData, double threshold)
 {
-    double thresholdMilimeters = threshold * 1000.0; // Convert threshold from millimeters to meters
-    double valueMeters;
+    const size_t   totalAngles = 361;
+    double         thresholdMilimeters = threshold * 1000.0; // Convert threshold from millimeters to meters
+    double         range;
+    double         rangeMeters;
+    double         angle;
+    double         angleRads;
+
+    vector<double> angles;
 
     // Clear the output vector
-    filteredData.clear();
+    cartesianData.clear();
 
+    // Vector of angles in the range [-90, 90] with 0.5 steps
+    angles.reserve(totalAngles);
+
+    for (size_t i = 0; i < totalAngles; i++)
+    {
+        angles.push_back(-90.0 + (0.5 * static_cast<double>(i)));
+    }
+    
     // Filter the raw data based on the threshold
     for (const auto& scan : rawData)
     {
-        vector<double> filteredScan;
+        vector<pair<double, double>> xyScanCoords;
 
-        for (const auto& value : scan)
+        for (size_t i = 0; i < totalAngles; i++)
         {
-            if (value <= thresholdMilimeters)
+            range = scan[i];
+            angle = angles[i];
+
+            if (range <= thresholdMilimeters)
             {
-                valueMeters = value / 1000.0; // Convert value from millimeters to meters
-                filteredScan.push_back(valueMeters);
+                pair<double, double> xyCoords;
+
+                rangeMeters = range / 1000.0;          // Convert value from millimeters to meters
+                angleRads   = angle * (M_PI / 180.0);  // Convert degrees to radians
+
+                xyCoords.first  = rangeMeters * cos(angleRads);
+                xyCoords.second = rangeMeters * sin(angleRads);
+
+                xyScanCoords.push_back(xyCoords);
             }
         }
-        if (!filteredScan.empty())
+        if (!xyScanCoords.empty())
         {
-            filteredData.push_back(std::move(filteredScan));
+            cartesianData.push_back(std::move(xyScanCoords));
         }
     }
 
-    // Print information about the filtering process
-    cout << "Filtering completed successfully." << endl;
+    // Print information about the conversion process
+    cout << "Conversion to Cartesian coordinates completed successfully." << endl;
     cout << "----------------------------------------" << endl;
-    cout << "Filtered " << filteredData.size() << " scans from raw data." << endl;
+    cout << "Converted " << cartesianData.size() << " scans to Cartesian coordinates." << endl;
     cout << "----------------------------------------" << endl;
 }
-

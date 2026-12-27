@@ -1,0 +1,2 @@
+/usr/bin/ar qc libutils.a CMakeFiles/utils.dir/src/utils/dataHandling.cpp.o CMakeFiles/utils.dir/src/utils/commonMath.cpp.o
+/usr/bin/ranlib libutils.a
